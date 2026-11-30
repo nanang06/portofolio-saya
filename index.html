@@ -11,7 +11,6 @@
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PDF.js untuk merender thumbnail halaman pertama PDF secara otomatis -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
       if (window.pdfjsLib) {
@@ -42,7 +41,7 @@
       .animate-marquee {
         display: flex;
         width: max-content;
-        animation: marquee 26s linear infinite;
+        animation: marquee 28s linear infinite;
       }
       .animate-marquee:hover {
         animation-play-state: paused;
@@ -54,120 +53,207 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
+      .bg-grid-pattern {
+        background-image: radial-gradient(
+          rgba(99, 102, 241, 0.12) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+      }
     </style>
   </head>
   <body
-    class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-900 transition-colors duration-300 pb-28"
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-300 pb-28 relative"
   >
+    <!-- SUBTLE TOP SPOTLIGHT -->
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-gradient-to-b from-indigo-500/[0.06] via-sky-500/[0.02] to-transparent dark:from-indigo-500/[0.09] dark:via-slate-900/0 -z-10"
+    ></div>
+
     <!-- TOP HEADER -->
     <header
-      class="sticky top-0 z-40 backdrop-blur-md bg-zinc-50/85 dark:bg-zinc-950/85 border-b border-zinc-200/80 dark:border-zinc-800/80"
+      class="sticky top-0 z-40 backdrop-blur-xl bg-slate-50/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80"
     >
       <div
-        class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
       >
         <a href="#beranda" class="flex items-center gap-3 group">
           <span
             id="nav-initials"
-            class="w-9 h-9 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-bold text-xs tracking-wider flex items-center justify-center shadow-sm group-hover:scale-105 transition"
+            class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950 dark:from-indigo-500 dark:to-blue-600 text-white font-bold text-xs tracking-wider flex items-center justify-center shadow-sm group-hover:scale-105 transition"
           ></span>
           <div>
-            <p id="nav-name" class="font-bold text-sm leading-tight"></p>
+            <p
+              id="nav-name"
+              class="font-bold text-sm leading-tight text-slate-900 dark:text-white"
+            ></p>
             <p
               id="nav-location"
-              class="text-xs text-zinc-500 dark:text-zinc-400"
+              class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1"
             ></p>
           </div>
         </a>
 
-        <button
-          onclick="toggleTheme()"
-          aria-label="Ubah Tema"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
-        >
-          <span id="theme-icon">🌙</span>
-          <span id="theme-label">Mode gelap</span>
-        </button>
+        <div class="flex items-center gap-2.5">
+          <button
+            onclick="openCvModal()"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-indigo-700 transition"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            <span>Curriculum Vitae</span>
+          </button>
+
+          <button
+            onclick="toggleTheme()"
+            aria-label="Ubah Tema"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition shadow-sm"
+          >
+            <span id="theme-icon" class="flex items-center"></span>
+            <span id="theme-label">Mode gelap</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-24 pt-10 sm:pt-14">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-24 pt-10 sm:pt-14">
       <!-- 1. HERO SECTION -->
-      <section id="beranda" class="space-y-8 scroll-mt-24">
+      <section
+        id="beranda"
+        class="rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/50 backdrop-blur-sm p-6 sm:p-10 shadow-sm space-y-8 scroll-mt-24 bg-grid-pattern"
+      >
         <div
-          class="flex flex-col sm:flex-row items-start sm:items-center gap-6"
+          class="flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-8"
         >
-          <div class="relative">
+          <div class="relative shrink-0">
             <img
               id="hero-photo"
               src=""
               alt="Foto Profil"
-              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-white dark:border-zinc-800 shadow-md bg-zinc-200 dark:bg-zinc-800"
+              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-white dark:ring-slate-800 shadow-md bg-slate-200 dark:bg-slate-800"
             />
             <span
-              class="absolute -bottom-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-500 border-2 border-zinc-50 dark:border-zinc-950"
+              class="absolute -bottom-1 -right-1 flex h-4 w-4"
               title="Tersedia"
-            ></span>
+            >
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white dark:border-slate-900"
+              ></span>
+            </span>
           </div>
 
-          <div class="space-y-2.5">
-            <span
-              id="hero-badge"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
-            ></span>
-            <h1
-              class="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight"
+          <div class="space-y-3">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
             >
-              Halo, saya <span id="hero-name"></span>.
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="hero-badge"></span>
+            </div>
+            <h1
+              class="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white"
+            >
+              Halo, saya
+              <span
+                id="hero-name"
+                class="bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-indigo-400 dark:to-sky-400 bg-clip-text text-transparent"
+              ></span
+              >.
             </h1>
             <p
               id="hero-roles"
-              class="text-sm sm:text-base font-medium text-zinc-600 dark:text-zinc-400"
+              class="text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300"
             ></p>
           </div>
         </div>
 
         <p
           id="hero-summary"
-          class="text-zinc-600 dark:text-zinc-300 text-base max-w-2xl leading-relaxed"
+          class="text-slate-600 dark:text-slate-300 text-base max-w-3xl leading-relaxed"
         ></p>
 
         <!-- Action Buttons -->
         <div class="flex flex-wrap items-center gap-3">
           <a
             href="#proyek"
-            class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-sm font-semibold hover:opacity-90 transition shadow-sm"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold transition shadow-sm"
           >
-            Lihat Proyek ↘
+            <span>Lihat Proyek</span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
           </a>
           <button
             onclick="openCvModal()"
-            class="px-5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
           >
-            Pratinjau CV
+            <svg
+              class="w-4 h-4 text-indigo-600 dark:text-indigo-400"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+              />
+            </svg>
+            <span>Pratinjau CV</span>
           </button>
           <a
             href="#kontak"
-            class="px-5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
           >
-            Hubungi Saya ↓
+            <span>Hubungi Saya</span>
           </a>
-          <a
-            id="hero-email-btn"
-            href="#"
-            class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 transition"
-          >
-            Email
-          </a>
-          <a
-            id="hero-github-btn"
-            href="#"
-            target="_blank"
-            rel="noopener"
-            class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 transition"
-          >
-            GitHub ↗
-          </a>
+          <div class="flex items-center gap-1 sm:ml-2">
+            <a
+              id="hero-email-btn"
+              href="#"
+              class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
+            >
+              Email ↗
+            </a>
+            <a
+              id="hero-github-btn"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
+            >
+              GitHub ↗
+            </a>
+          </div>
         </div>
 
         <!-- 3 Highlight Cards -->
@@ -179,19 +265,24 @@
 
       <!-- 2. TENTANG SAYA -->
       <section id="tentang" class="space-y-6 scroll-mt-24">
-        <div>
-          <p
-            class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
-          >
-            Profil Singkat
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-            Tentang Saya
-          </h2>
+        <div class="flex items-center gap-3">
+          <span
+            class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+          ></span>
+          <div>
+            <p
+              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+            >
+              Profil Singkat
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Tentang Saya
+            </h2>
+          </div>
         </div>
         <p
           id="about-desc"
-          class="text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl"
+          class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
         ></p>
         <div
           id="about-pillars"
@@ -201,20 +292,25 @@
 
       <!-- 3. KEAHLIAN -->
       <section id="keahlian" class="space-y-6 scroll-mt-24">
-        <div>
-          <p
-            class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
-          >
-            Kemampuan
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-            Keahlian
-          </h2>
+        <div class="flex items-center gap-3">
+          <span
+            class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+          ></span>
+          <div>
+            <p
+              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+            >
+              Kompetensi Teknis
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Keahlian
+            </h2>
+          </div>
         </div>
 
         <!-- Infinite Logo Marquee -->
         <div
-          class="relative overflow-hidden py-3.5 border-y border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/30 rounded-xl"
+          class="relative overflow-hidden py-3.5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 rounded-2xl shadow-sm"
         >
           <div id="skills-marquee" class="animate-marquee gap-3 px-2"></div>
         </div>
@@ -230,61 +326,81 @@
           <button
             id="skills-toggle-btn"
             onclick="toggleSkillsExpand()"
-            class="px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-600 transition"
           ></button>
         </div>
       </section>
 
       <!-- 4. PENGALAMAN -->
       <section id="pengalaman" class="space-y-6 scroll-mt-24">
-        <div>
-          <p
-            class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
-          >
-            Perjalanan Profesional
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-            Pengalaman
-          </h2>
-          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-            Disusun kronologis dari pengalaman terbaru hingga paling awal.
-          </p>
+        <div class="flex items-center gap-3">
+          <span
+            class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+          ></span>
+          <div>
+            <p
+              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+            >
+              Perjalanan Profesional
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Pengalaman Kerja
+            </h2>
+          </div>
         </div>
         <div
           id="experience-list"
-          class="space-y-4 border-l-2 border-zinc-200 dark:border-zinc-800 pl-5 sm:pl-6 ml-2"
+          class="space-y-4 border-l-2 border-indigo-200 dark:border-indigo-900/80 pl-5 sm:pl-6 ml-2"
         ></div>
       </section>
 
       <!-- 5. PROYEK -->
       <section id="proyek" class="space-y-6 scroll-mt-24">
-        <div>
-          <p
-            class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
-          >
-            Karya Pilihan
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+            ></span>
+            <div>
+              <p
+                class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+              >
+                Karya Pilihan
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Proyek dan Kontribusi
+              </h2>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Klik kartu atau <strong>Baca selengkapnya</strong> untuk detail &
+            pratinjau penuh.
           </p>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-            Proyek dan Kontribusi
-          </h2>
         </div>
         <div
           id="projects-grid"
-          class="grid grid-cols-1 md:grid-cols-2 gap-6"
+          class="grid grid-cols-1 md:grid-cols-3 gap-6"
         ></div>
       </section>
 
       <!-- 6. PENDIDIKAN -->
       <section id="pendidikan" class="space-y-6 scroll-mt-24">
-        <div>
-          <p
-            class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
-          >
-            Latar Belakang
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-            Pendidikan
-          </h2>
+        <div class="flex items-center gap-3">
+          <span
+            class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+          ></span>
+          <div>
+            <p
+              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+            >
+              Latar Belakang Akademik
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Pendidikan
+            </h2>
+          </div>
         </div>
         <div
           id="education-list"
@@ -297,19 +413,20 @@
         <div
           class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
-          <div>
-            <p
-              class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
-            >
-              Pengembangan Diri
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-              Sertifikasi, Sertifikat & Pelatihan
-            </h2>
-            <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-              Pilih kategori, lalu geser kartu untuk melihat atau mengunduh
-              dokumen.
-            </p>
+          <div class="flex items-center gap-3">
+            <span
+              class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+            ></span>
+            <div>
+              <p
+                class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+              >
+                Kredensial & Pengembangan Diri
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Sertifikasi, Sertifikat & Pelatihan
+              </h2>
+            </div>
           </div>
 
           <!-- Slider Navigation Arrows -->
@@ -317,14 +434,14 @@
             <button
               onclick="slideDocs(-1)"
               aria-label="Geser Kiri"
-              class="w-9 h-9 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 flex items-center justify-center text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              class="w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center text-sm hover:border-indigo-400 dark:hover:border-indigo-500 transition"
             >
               ←
             </button>
             <button
               onclick="slideDocs(1)"
               aria-label="Geser Kanan"
-              class="w-9 h-9 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 flex items-center justify-center text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              class="w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center text-sm hover:border-indigo-400 dark:hover:border-indigo-500 transition"
             >
               →
             </button>
@@ -344,31 +461,32 @@
       <!-- 8. KONTAK -->
       <section
         id="kontak"
-        class="p-6 sm:p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 space-y-6 scroll-mt-24"
+        class="p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-white to-indigo-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/30 space-y-6 scroll-mt-24 shadow-sm"
       >
         <div
           class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div>
             <p
-              class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
+              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
             >
               Mari Terhubung
             </p>
             <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
               Siap berdiskusi tentang peluang berikutnya?
             </h2>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 max-w-xl">
-              Saya terbuka untuk kesempatan kerja, magang, kolaborasi, maupun
-              proyek pengembangan sistem yang sesuai dengan kemampuan saya.
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-xl">
+              Saya terbuka untuk kesempatan kerja, kolaborasi tim, maupun proyek
+              pengembangan sistem informasi yang sesuai dengan keahlian saya.
             </p>
           </div>
           <a
             id="contact-cta-email"
             href="#"
-            class="self-start sm:self-center px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-sm font-semibold hover:opacity-90 transition whitespace-nowrap"
+            class="self-start sm:self-center inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold transition whitespace-nowrap shadow-sm"
           >
-            Kirim Email ↗
+            <span>Kirim Email</span>
+            <span>↗</span>
           </a>
         </div>
 
@@ -380,18 +498,18 @@
 
       <!-- FOOTER -->
       <footer
-        class="pt-4 pb-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400"
+        class="pt-6 pb-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400"
       >
         <div class="flex items-center gap-3">
           <span
             id="footer-initials"
-            class="w-7 h-7 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-bold text-[11px] flex items-center justify-center"
+            class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-indigo-500 text-white font-bold text-[11px] flex items-center justify-center"
           ></span>
           <p id="footer-copy"></p>
         </div>
         <a
           href="#beranda"
-          class="font-medium hover:text-zinc-900 dark:hover:text-white transition"
+          class="font-semibold hover:text-indigo-600 dark:hover:text-indigo-400 transition"
           >Kembali ke atas ↑</a
         >
       </footer>
@@ -400,7 +518,7 @@
     <!-- FLOATING BOTTOM DOCK -->
     <nav
       id="bottom-nav"
-      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto no-scrollbar px-2.5 py-2 rounded-2xl backdrop-blur-md bg-white/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 shadow-xl flex items-center gap-1 text-xs font-medium"
+      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto no-scrollbar px-2.5 py-2 rounded-2xl backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-xl flex items-center gap-1 text-xs font-medium"
     >
       <a
         href="#beranda"
@@ -441,32 +559,33 @@
       <a
         href="#kontak"
         data-nav="kontak"
-        class="nav-link px-3 py-1.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 transition whitespace-nowrap"
+        class="nav-link px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition whitespace-nowrap"
         >Hubungi</a
       >
     </nav>
 
-    <!-- MODAL PRATINJAU DOKUMEN / CV (FORMAT A4) -->
+    <!-- MODAL PRATINJAU DOKUMEN / CV / DETAIL PROYEK -->
     <div
       id="preview-modal"
       onclick="handleModalBackdrop(event)"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6"
     >
       <div
-        class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
       >
         <div
-          class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3"
+          class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3"
         >
           <div class="min-w-0">
             <p
-              class="text-[10px] font-bold uppercase tracking-widest text-zinc-400"
+              id="modal-subtitle"
+              class="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400"
             >
               Pratinjau Dokumen
             </p>
             <h3
               id="modal-title"
-              class="font-bold text-sm sm:text-base truncate"
+              class="font-bold text-sm sm:text-base truncate text-slate-900 dark:text-white"
             ></h3>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -474,12 +593,12 @@
               id="modal-download"
               href="#"
               download
-              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
               >Unduh</a
             >
             <button
               onclick="closeModal()"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               Tutup ✕
             </button>
@@ -487,7 +606,7 @@
         </div>
         <div
           id="modal-body"
-          class="p-4 overflow-auto flex-1 flex items-center justify-center bg-zinc-100 dark:bg-zinc-950 min-h-[65vh]"
+          class="p-4 sm:p-6 overflow-auto flex-1 bg-slate-100 dark:bg-slate-950"
         ></div>
       </div>
     </div>
@@ -498,7 +617,16 @@
       const D = PORTFOLIO_DATA;
       let activeDocTab = "Semua";
       let showAllSkills = false;
-      const pdfThumbCache = {}; // Menyimpan hasil render thumbnail PDF agar tidak render ulang saat ganti tab
+      const pdfThumbCache = {};
+
+      // SVG Icon Helper
+      const ICONS = {
+        layers: `<svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
+        briefcase: `<svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>`,
+        award: `<svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+        sun: `<svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`,
+        moon: `<svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`,
+      };
 
       // 1. Render Header & Hero
       document.title = `${D.profile.name} — Portofolio`;
@@ -508,13 +636,13 @@
       document.getElementById("footer-initials").textContent =
         D.profile.initials;
       document.getElementById("footer-copy").textContent =
-        `© ${new Date().getFullYear()} ${D.profile.name}. Dibuat dengan fokus pada fungsi, kejelasan, dan detail.`;
+        `© ${new Date().getFullYear()} ${D.profile.name}. Dibuat dengan fokus pada kejelasan, struktur, dan profesionalitas.`;
 
       document.getElementById("hero-photo").src = D.profile.photo;
       document.getElementById("hero-badge").textContent = D.profile.badge;
       document.getElementById("hero-name").textContent = D.profile.name;
       document.getElementById("hero-roles").textContent =
-        D.profile.roles.join(" · ");
+        D.profile.roles.join("  •  ");
       document.getElementById("hero-summary").textContent = D.profile.summary;
       document.getElementById("hero-email-btn").href =
         `mailto:${D.profile.email}`;
@@ -526,12 +654,14 @@
         D.profile.highlights
           .map(
             (h) => `
-      <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 hover:border-zinc-300 dark:hover:border-zinc-700 transition">
-        <div class="text-sm font-bold flex items-center gap-2">
-          <span class="text-base">${h.icon}</span>
+      <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+        <div class="text-sm font-bold flex items-center gap-2.5 text-slate-900 dark:text-white">
+          <span class="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 flex items-center justify-center shrink-0">
+            ${ICONS[h.icon] || ICONS.layers}
+          </span>
           <span>${h.title}</span>
         </div>
-        <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed">${h.desc}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${h.desc}</p>
       </div>
     `,
           )
@@ -542,23 +672,23 @@
       document.getElementById("about-pillars").innerHTML = D.about.pillars
         .map(
           (p) => `
-      <div class="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 space-y-2">
-        <span class="text-xs font-mono font-bold text-zinc-400">${p.number}</span>
-        <h3 class="font-bold text-base">${p.title}</h3>
-        <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">${p.desc}</p>
+      <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-2.5 hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+        <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">${p.number}</span>
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">${p.title}</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${p.desc}</p>
       </div>
     `,
         )
         .join("");
 
-      // 3. Render Keahlian (Marquee + Expandable Categories)
+      // 3. Render Keahlian
       const marqueeList = [...D.marqueeSkills, ...D.marqueeSkills];
       document.getElementById("skills-marquee").innerHTML = marqueeList
         .map(
           (skill) => `
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs whitespace-nowrap">
-        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold text-white" style="background:${skill.color || "#18181b"}">${skill.code}</span>
-        <span class="text-xs font-semibold">${skill.name}</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 whitespace-nowrap">
+        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold text-white" style="background:${skill.color || "#4f46e5"}">${skill.code}</span>
+        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${skill.name}</span>
       </div>
     `,
         )
@@ -574,10 +704,10 @@
         document.getElementById("skills-grid").innerHTML = visibleCategories
           .map(
             (cat) => `
-        <div class="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 space-y-3">
-          <h3 class="font-bold text-sm">${cat.title}</h3>
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-3 hover:border-slate-300 dark:hover:border-slate-700 transition">
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white">${cat.title}</h3>
           <div class="flex flex-wrap gap-2">
-            ${cat.items.map((item) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${item}</span>`).join("")}
+            ${cat.items.map((item) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">${item}</span>`).join("")}
           </div>
         </div>
       `,
@@ -590,7 +720,7 @@
           toggleWrap.classList.remove("hidden");
           toggleBtn.textContent = showAllSkills
             ? "Sembunyikan kategori tambahan ↑"
-            : `Lihat semua keahlian +${hiddenCount} kategori ↓`;
+            : `Tampilkan semua keahlian (+${hiddenCount} kategori) ↓`;
         } else {
           toggleWrap.classList.add("hidden");
         }
@@ -606,54 +736,71 @@
       document.getElementById("experience-list").innerHTML = D.experiences
         .map(
           (exp) => `
-      <div class="relative p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 space-y-2">
-        <span class="absolute -left-[29px] sm:-left-[33px] top-6 w-3 h-3 rounded-full bg-zinc-900 dark:bg-white ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
-        <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-          <span class="font-mono font-medium">${exp.period}</span>
+      <div class="relative p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-2.5 hover:border-indigo-300 dark:hover:border-indigo-800 transition">
+        <span class="absolute -left-[29px] sm:-left-[33px] top-6 w-3 h-3 rounded-full bg-indigo-600 dark:bg-indigo-400 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${exp.period}</span>
           <span>•</span>
-          <span class="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 font-semibold text-zinc-700 dark:text-zinc-300">${exp.category}</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-300">${exp.category}</span>
         </div>
-        <h3 class="font-bold text-base sm:text-lg">${exp.role}</h3>
-        <p class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">${exp.organization}</p>
-        <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${exp.description}</p>
+        <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${exp.role}</h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${exp.organization}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${exp.description}</p>
         <div class="flex flex-wrap gap-1.5 pt-1">
-          ${exp.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300">${t}</span>`).join("")}
+          ${exp.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${t}</span>`).join("")}
         </div>
       </div>
     `,
         )
         .join("");
 
-      // 5. Render Proyek
+      // 5. Render Proyek (Kartu Ringkas 2 Baris + Modal Detail Lengkap)
       document.getElementById("projects-grid").innerHTML = D.projects
         .map(
-          (pr) => `
-      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 overflow-hidden flex flex-col group">
-        <div class="relative h-48 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 dark:from-zinc-800 dark:to-zinc-950 overflow-hidden flex items-center justify-center">
+          (pr, idx) => `
+      <article onclick="openProjectModal(${idx})" class="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition duration-300">
+        <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden flex items-center justify-center">
           ${
             pr.image
               ? `
-            <img src="${pr.image}" alt="${pr.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <img src="${encodeURI(pr.image)}" alt="${pr.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-semibold backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">Detail & Poster ↗</span>
           `
               : ""
           }
-          <div style="display:${pr.image ? "none" : "flex"}" class="w-full h-full flex-col items-center justify-center p-6 text-center text-white">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400 mb-1">${pr.category}</span>
+          <div style="display:${pr.image ? "none" : "flex"}" class="w-full h-full flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-slate-900 to-indigo-950">
+            <span class="text-[10px] font-mono uppercase tracking-widest text-indigo-300 mb-1">${pr.category}</span>
             <p class="font-extrabold text-lg tracking-tight">${pr.shortTitle || pr.title}</p>
-            <p class="text-xs text-zinc-400 mt-1">${pr.tags.join(" · ")}</p>
           </div>
         </div>
-        <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <span class="text-xs font-medium text-zinc-400">${pr.category} · ${pr.year}</span>
-            <h3 class="font-bold text-lg leading-snug">${pr.title}</h3>
-            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${pr.description}</p>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+              <span>${pr.category}</span>
+              <span class="font-mono text-slate-400">${pr.year}</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug text-slate-900 dark:text-white line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${pr.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">${pr.shortDesc || pr.description}</p>
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            ${pr.tags.map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${t}</span>`).join("")}
+
+          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5">
+              ${pr.tags
+                .slice(0, 3)
+                .map(
+                  (t) =>
+                    `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`,
+                )
+                .join("")}
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <span>Baca selengkapnya</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
     `,
         )
         .join("");
@@ -662,10 +809,10 @@
       document.getElementById("education-list").innerHTML = D.education
         .map(
           (ed) => `
-      <div class="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40">
-        <span class="text-xs font-mono text-zinc-400">${ed.year}</span>
-        <h3 class="font-bold text-base mt-1">${ed.institution}</h3>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">${ed.major}</p>
+      <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-indigo-300 dark:hover:border-indigo-700 transition">
+        <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">${ed.year}</span>
+        <h3 class="font-bold text-base mt-1 text-slate-900 dark:text-white">${ed.institution}</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">${ed.major}</p>
       </div>
     `,
         )
@@ -684,7 +831,6 @@
 
         const safeUrl = encodeURI(doc.file);
 
-        // Jika sudah pernah dirender sebelumnya, langsung ambil dari cache
         if (pdfThumbCache[safeUrl]) {
           imgEl.src = pdfThumbCache[safeUrl];
           imgEl.classList.remove("hidden");
@@ -697,7 +843,6 @@
           const pdf = await loadingTask.promise;
           const page = await pdf.getPage(1);
 
-          // Skala lebar ~480px agar thumbnail tajam di layar Retina/HP
           const unscaledViewport = page.getViewport({ scale: 1 });
           const scale = 480 / unscaledViewport.width;
           const viewport = page.getViewport({ scale });
@@ -716,7 +861,6 @@
           imgEl.classList.remove("hidden");
           if (fallbackEl) fallbackEl.classList.add("hidden");
         } catch (err) {
-          // Jika gagal render (misal dibuka lewat file:// lokal tanpa server), tampilkan fallback
           if (fallbackEl) {
             const label = fallbackEl.querySelector("span");
             if (label) label.textContent = "PDF siap dibuka";
@@ -735,9 +879,9 @@
                     .length;
             const active =
               activeDocTab === cat
-                ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-zinc-900 dark:border-white"
-                : "border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800";
-            return `<button onclick="setDocTab('${cat}')" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition ${active}">${cat} <span class="opacity-75 ml-0.5">${count}</span></button>`;
+                ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                : "border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-400";
+            return `<button onclick="setDocTab('${cat}')" class="px-4 py-1.5 rounded-xl text-xs font-semibold border transition ${active}">${cat} <span class="opacity-80 ml-0.5">${count}</span></button>`;
           })
           .join("");
 
@@ -758,15 +902,14 @@
 
             let previewBox = "";
             if (!hasFile) {
-              previewBox = `<div class="w-10 h-12 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-base mb-1.5">🎓</div>
-                        <span class="text-[11px] font-medium text-zinc-400">Terverifikasi</span>`;
+              previewBox = `<span class="text-xs font-medium text-slate-400">Terverifikasi</span>`;
             } else if (isPdf) {
               previewBox = `
                 <img id="pdf-img-${realIndex}" src="" alt="Pratinjau ${doc.title}" class="hidden w-full h-full object-cover object-top transition duration-300 group-hover:scale-105" />
-                <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-zinc-900/75 text-white text-[9px] font-mono font-bold tracking-wider backdrop-blur-xs">PDF</span>
+                <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-slate-900/80 text-white text-[9px] font-mono font-bold tracking-wider backdrop-blur-sm">PDF</span>
                 <div id="pdf-fallback-${realIndex}" class="flex flex-col items-center justify-center p-3">
-                  <div class="w-10 h-12 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-2xs flex items-center justify-center text-[10px] font-mono font-bold text-rose-500 mb-2 animate-pulse">PDF</div>
-                  <span class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Memuat pratinjau...</span>
+                  <div class="w-10 h-12 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-2 animate-pulse">PDF</div>
+                  <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Memuat pratinjau...</span>
                 </div>
               `;
             } else {
@@ -774,25 +917,25 @@
             }
 
             return `
-          <div class="group min-w-[275px] max-w-[275px] snap-start rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-4 flex flex-col justify-between space-y-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition">
+          <div class="group min-w-[275px] max-w-[275px] snap-start rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 flex flex-col justify-between space-y-4 hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition">
             <div class="space-y-2.5">
-              <div onclick="${hasFile ? `openDocModal(${realIndex})` : ""}" class="${hasFile ? "cursor-pointer" : ""} relative h-36 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/60 dark:border-zinc-700/60 flex flex-col items-center justify-center overflow-hidden text-center">
+              <div onclick="${hasFile ? `openDocModal(${realIndex})` : ""}" class="${hasFile ? "cursor-pointer" : ""} relative h-36 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 flex flex-col items-center justify-center overflow-hidden text-center">
                 ${previewBox}
               </div>
-              <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-zinc-400">${docCats.join(" · ")}</span>
-              <h3 class="font-bold text-sm leading-snug line-clamp-2">${doc.title}</h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-snug">${doc.issuer}</p>
-              <p class="text-[11px] text-zinc-400">${doc.date}</p>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">${docCats.join(" · ")}</span>
+              <h3 class="font-bold text-sm leading-snug line-clamp-2 text-slate-900 dark:text-white">${doc.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">${doc.issuer}</p>
+              <p class="text-[11px] font-mono text-slate-400">${doc.date}</p>
             </div>
-            <div class="flex items-center gap-2 pt-2.5 border-t border-zinc-100 dark:border-zinc-800">
+            <div class="flex items-center gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
               ${
                 hasFile
                   ? `
-                <button onclick="openDocModal(${realIndex})" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition">Lihat</button>
-                <a href="${safeUrl}" download class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Unduh</a>
+                <button onclick="openDocModal(${realIndex})" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white transition">Lihat</button>
+                <a href="${safeUrl}" download class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Unduh</a>
               `
                   : `
-                <span class="w-full text-center py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-400">Berkas menyusul</span>
+                <span class="w-full text-center py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-400">Berkas menyusul</span>
               `
               }
             </div>
@@ -801,7 +944,6 @@
           })
           .join("");
 
-        // Jalankan render thumbnail PDF untuk setiap kartu PDF yang tampil
         filtered.forEach((doc) => {
           const realIndex = D.documents.indexOf(doc);
           if (doc.file && doc.file.toLowerCase().endsWith(".pdf")) {
@@ -823,34 +965,40 @@
 
       // 8. Render Kontak
       document.getElementById("contact-cards").innerHTML = `
-      <a href="mailto:${D.profile.email}" class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition">
-        <p class="text-xs text-zinc-400">Email</p>
-        <p class="text-sm font-bold mt-1 break-all">${D.profile.email} ↗</p>
+      <a href="mailto:${D.profile.email}" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-400 transition">
+        <p class="text-xs text-slate-400">Email</p>
+        <p class="text-sm font-bold mt-1 break-all text-slate-900 dark:text-white">${D.profile.email} ↗</p>
       </a>
-      <a href="https://wa.me/${D.profile.phone.replace(/[^0-9]/g, "")}" target="_blank" rel="noopener" class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition">
-        <p class="text-xs text-zinc-400">Telepon / WhatsApp</p>
-        <p class="text-sm font-bold mt-1">${D.profile.phone} ↗</p>
+      <a href="https://wa.me/${D.profile.phone.replace(/[^0-9]/g, "")}" target="_blank" rel="noopener" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-400 transition">
+        <p class="text-xs text-slate-400">Telepon / WhatsApp</p>
+        <p class="text-sm font-bold mt-1 text-slate-900 dark:text-white">${D.profile.phone} ↗</p>
       </a>
-      <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
-        <p class="text-xs text-zinc-400">Lokasi</p>
-        <p class="text-sm font-bold mt-1">${D.profile.location}</p>
+      <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80">
+        <p class="text-xs text-slate-400">Lokasi</p>
+        <p class="text-sm font-bold mt-1 text-slate-900 dark:text-white">${D.profile.location}</p>
       </div>
     `;
 
-      // 9. Modal Preview Logic
-      function openPreview(title, fileUrl) {
+      // 9. Modal Logic (Dokumen PDF + Detail Proyek Lengkap)
+      function openPreview(title, fileUrl, subtitle = "Pratinjau Dokumen") {
         const safeUrl = encodeURI(fileUrl);
+        document.getElementById("modal-subtitle").textContent = subtitle;
         document.getElementById("modal-title").textContent = title;
-        document.getElementById("modal-download").href = safeUrl;
+        const dlBtn = document.getElementById("modal-download");
+        dlBtn.href = safeUrl;
+        dlBtn.classList.remove("hidden");
+
         const body = document.getElementById("modal-body");
+        body.className =
+          "p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[65vh]";
 
         if (fileUrl.toLowerCase().endsWith(".pdf")) {
           body.innerHTML = `
             <div class="w-full flex flex-col gap-3">
-              <iframe src="${safeUrl}" class="w-full h-[68vh] rounded-xl border-0 bg-white"></iframe>
-              <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 px-1">
+              <iframe src="${safeUrl}" class="w-full h-[68vh] rounded-xl border-0 bg-white shadow-sm"></iframe>
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
                 <span>Jika pratinjau tidak tampil di browser HP, buka langsung di tab baru.</span>
-                <a href="${safeUrl}" target="_blank" rel="noopener" class="font-semibold text-zinc-900 dark:text-white underline">Buka Tab Baru ↗</a>
+                <a href="${safeUrl}" target="_blank" rel="noopener" class="font-semibold text-indigo-600 dark:text-indigo-400 underline">Buka Tab Baru ↗</a>
               </div>
             </div>
           `;
@@ -864,13 +1012,94 @@
         document.body.style.overflow = "hidden";
       }
 
+      function openProjectModal(index) {
+        const pr = D.projects[index];
+        if (!pr) return;
+
+        const safeUrl = pr.image ? encodeURI(pr.image) : "";
+        document.getElementById("modal-subtitle").textContent =
+          `${pr.category} · ${pr.year}`;
+        document.getElementById("modal-title").textContent = pr.title;
+
+        const dlBtn = document.getElementById("modal-download");
+        if (safeUrl) {
+          dlBtn.href = safeUrl;
+          dlBtn.textContent = "Unduh Poster";
+          dlBtn.classList.remove("hidden");
+        } else {
+          dlBtn.classList.add("hidden");
+        }
+
+        const body = document.getElementById("modal-body");
+        body.className =
+          "p-5 sm:p-6 overflow-auto flex-1 bg-white dark:bg-slate-900 space-y-5";
+
+        body.innerHTML = `
+          ${
+            safeUrl
+              ? `
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex items-center justify-center">
+              <img src="${safeUrl}" alt="${pr.title}" class="w-full max-h-[46vh] object-contain" />
+            </div>
+          `
+              : ""
+          }
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Deskripsi Proyek</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${pr.description}</p>
+          </div>
+          ${
+            pr.features && pr.features.length
+              ? `
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Fitur & Poin Utama</h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${pr.features
+                  .map(
+                    (f) => `
+                  <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                    <span class="text-indigo-600 dark:text-indigo-400 font-bold mt-0.5">✓</span>
+                    <span>${f}</span>
+                  </li>
+                `,
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          `
+              : ""
+          }
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex flex-wrap gap-1.5">
+              ${pr.tags.map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">${t}</span>`).join("")}
+            </div>
+            ${
+              safeUrl
+                ? `<a href="${safeUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Lihat Poster Ukuran Penuh ↗</a>`
+                : ""
+            }
+          </div>
+        `;
+
+        const modal = document.getElementById("preview-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
       function openDocModal(index) {
         const doc = D.documents[index];
-        openPreview(doc.title, doc.file);
+        document.getElementById("modal-download").textContent = "Unduh";
+        openPreview(doc.title, doc.file, "Pratinjau Dokumen");
       }
 
       function openCvModal() {
-        openPreview(`Curriculum Vitae — ${D.profile.name}`, D.profile.cvFile);
+        document.getElementById("modal-download").textContent = "Unduh CV";
+        openPreview(
+          `Curriculum Vitae — ${D.profile.name}`,
+          D.profile.cvFile,
+          "Curriculum Vitae",
+        );
       }
 
       function closeModal() {
@@ -895,9 +1124,9 @@
         document.getElementById("theme-label").textContent = isDark
           ? "Mode terang"
           : "Mode gelap";
-        document.getElementById("theme-icon").textContent = isDark
-          ? "☀️"
-          : "🌙";
+        document.getElementById("theme-icon").innerHTML = isDark
+          ? ICONS.sun
+          : ICONS.moon;
       }
 
       function toggleTheme() {
@@ -920,8 +1149,10 @@
         navLinks.forEach((link) => {
           const isCurrent = link.dataset.nav === current;
           if (link.dataset.nav === "kontak") return;
-          link.classList.toggle("bg-zinc-200/80", isCurrent);
-          link.classList.toggle("dark:bg-zinc-800", isCurrent);
+          link.classList.toggle("bg-indigo-50", isCurrent);
+          link.classList.toggle("dark:bg-indigo-950/80", isCurrent);
+          link.classList.toggle("text-indigo-600", isCurrent);
+          link.classList.toggle("dark:text-indigo-400", isCurrent);
           link.classList.toggle("font-bold", isCurrent);
         });
       });

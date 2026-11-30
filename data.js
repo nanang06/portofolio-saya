@@ -4,7 +4,7 @@ const PORTFOLIO_DATA = {
     initials: "MN",
     name: "Muh. Nanang Wiraalifuddin",
     location: "Jakarta Selatan, Indonesia",
-    badge: "Terbuka untuk Peluang!",
+    badge: "Terbuka untuk Peluang Kerja & Kolaborasi",
     roles: [
       "Web & System Developer",
       "Administrasi & Data",
@@ -19,19 +19,19 @@ const PORTFOLIO_DATA = {
     github: "https://github.com/nanang06",
     highlights: [
       {
-        icon: "✦",
-        title: "4 bidang utama",
-        desc: "Web & sistem, data, administrasi, dan IT support",
+        icon: "layers",
+        title: "4 Bidang Keahlian",
+        desc: "Web & sistem informasi, pengolahan data, administrasi, dan IT support.",
       },
       {
-        icon: "↗",
-        title: "Pengalaman kerja",
-        desc: "BPS Jakarta Barat, administrasi perusahaan, & lapangan",
+        icon: "briefcase",
+        title: "Pengalaman Teruji",
+        desc: "BPS Jakarta Barat, administrasi korporasi, serta operasional lapangan.",
       },
       {
-        icon: "⌘",
-        title: "Tersertifikasi",
-        desc: "BNSP Analisis Program, ITIL, Kominfo, & Kemnaker",
+        icon: "award",
+        title: "Tersertifikasi Resmi",
+        desc: "BNSP Analisis Program, ITIL Foundation, Kominfo, & Kemnaker.",
       },
     ],
   },
@@ -43,18 +43,18 @@ const PORTFOLIO_DATA = {
     pillars: [
       {
         number: "01",
-        title: "Web dan Sistem",
-        desc: "Pengembangan aplikasi berbasis web, pemodelan UML, UI/UX, dan pengelolaan basis data MySQL.",
+        title: "Web & Pengembangan Sistem",
+        desc: "Perancangan aplikasi berbasis web, pemodelan UML, desain antarmuka UI/UX, serta pengelolaan basis data relasional MySQL.",
       },
       {
         number: "02",
         title: "Data & Administrasi",
-        desc: "Verifikasi, validasi, rekapitulasi data statistik, serta pengarsipan dokumen terstruktur.",
+        desc: "Verifikasi, validasi, rekapitulasi data statistik survei, pelaporan berkala, dan pengarsipan dokumen terstruktur.",
       },
       {
         number: "03",
         title: "IT Support & Teknis",
-        desc: "IT Service Management (ITIL), administrasi jaringan dasar, ERP Odoo, dan otomasi PLC.",
+        desc: "IT Service Management (ITIL), administrasi jaringan dasar, navigasi ERP Odoo, serta otomasi PLC.",
       },
     ],
   },
@@ -64,14 +64,14 @@ const PORTFOLIO_DATA = {
     { code: "5", name: "HTML5", color: "#E34F26" },
     { code: "CSS", name: "CSS3", color: "#1572B6" },
     { code: "JS", name: "JavaScript", color: "#D97706" },
-    { code: "PHP", name: "PHP", color: "#777BB4" },
-    { code: "SQL", name: "MySQL", color: "#00758F" },
+    { code: "PHP", name: "PHP", color: "#6366F1" },
+    { code: "SQL", name: "MySQL", color: "#0284C7" },
     { code: "TW", name: "Tailwind CSS", color: "#0EA5E9" },
     { code: "UI", name: "UI/UX Design", color: "#EC4899" },
-    { code: "ERP", name: "Odoo ERP", color: "#714B67" },
-    { code: "ITIL", name: "ITIL Service", color: "#0284C7" },
+    { code: "ERP", name: "Odoo ERP", color: "#7C3AED" },
+    { code: "ITIL", name: "ITIL Service", color: "#2563EB" },
     { code: "XL", name: "MS Office & Excel", color: "#16A34A" },
-    { code: "Git", name: "Git & GitHub", color: "#F05032" },
+    { code: "Git", name: "Git & GitHub", color: "#EA580C" },
     { code: "PLC", name: "Otomasi PLC", color: "#4F46E5" },
   ],
   skillCategories: [
@@ -143,7 +143,7 @@ const PORTFOLIO_DATA = {
     {
       period: "03 November 2025 – 30 Januari 2026",
       category: "Statistik & Data",
-      role: "IPDS",
+      role: "IPDS (Integrasi Pengolahan dan Diseminasi Statistik)",
       organization: "Badan Pusat Statistik (BPS) Jakarta Barat · Jakarta Barat",
       description:
         "Membantu proses verifikasi, validasi, dan pengolahan data statistik wilayah Jakarta Barat, melakukan rekapitulasi data survei, menyusun laporan kegiatan operasional, serta mendukung pelayanan data publik.",
@@ -184,49 +184,68 @@ const PORTFOLIO_DATA = {
     },
   ],
 
-  // 5. PROYEK PILIHAN
+  // 5. PROYEK PILIHAN (Jalur folder sesuai repo: assets/project/)
   projects: [
     {
       shortTitle: "SIP PESANGGRAHAN",
       title: "SIP Pesanggrahan — Sistem Informasi Pelayanan Kelurahan",
       category: "Sistem Web · Layanan Publik",
       year: "2026",
-      image: "assets/projects/poster-sip-pesanggrahan.jpg",
+      image: "assets/project/poster-sip-pesanggrahan.jpg",
+      shortDesc:
+        "Portal layanan digital Kelurahan Pesanggrahan untuk informasi UMKM, pengajuan & unduh surat mandiri, serta notifikasi email otomatis.",
       description:
-        "Website dan aplikasi layanan digital untuk Kelurahan Pesanggrahan, Jakarta Selatan. Menyediakan portal informasi UMKM, berita kelurahan, pengajuan serta unduh surat administrasi secara digital 24/7, pelacakan status pengajuan real-time, keamanan login berbasis NIK, serta notifikasi otomatis melalui email.",
-      tags: ["PHP", "MySQL", "Notifikasi Email (SMTP)", "Layanan Digital"],
+        "Website dan aplikasi pelayanan publik digital untuk Kelurahan Pesanggrahan, Jakarta Selatan. Memuat portal informasi UMKM dan berita kelurahan, pengajuan serta pengunduhan surat administrasi secara digital 24/7, pelacakan status pengajuan secara real-time, keamanan login berbasis NIK, serta notifikasi otomatis ke email warga saat pengajuan disetujui.",
+      features: [
+        "Portal informasi UMKM, berita, dan profil layanan Kelurahan Pesanggrahan",
+        "Pengajuan dan pengunduhan surat administrasi warga secara digital 24/7",
+        "Sistem pelacakan status pengajuan real-time dengan autentikasi NIK",
+        "Notifikasi status pengajuan otomatis ke email warga melalui protokol SMTP",
+      ],
+      tags: ["PHP", "MySQL", "SMTP Email", "Layanan Publik"],
     },
     {
       shortTitle: "MABAR COFFEE",
       title: "Mabar Coffee — Website Pemesanan & Pembayaran Digital",
       category: "Web App · F&B Ordering",
       year: "2025",
-      image: "assets/projects/poster-mabar-coffe.jpg",
+      image: "assets/project/poster-mabar-coffe.jpg",
+      shortDesc:
+        "Website pemesanan menu kafe langsung dari browser tanpa instal aplikasi, mendukung Dine-In, Take-Away, dan pembayaran QRIS/E-Wallet.",
       description:
-        "Website pemesanan dan pembayaran digital kafe tanpa perlu mengunduh aplikasi (cukup scan QR atau buka lewat browser). Mendukung layanan Dine-In (dengan pemilihan nomor meja) maupun Take-Away, keranjang belanja interaktif, serta pembayaran online instan seperti QRIS, GoPay, ShopeePay, dan DANA.",
-      tags: [
-        "Web Ordering",
-        "Dine-In & Take-Away",
-        "QRIS & E-Wallet",
-        "Responsive UI",
+        "Platform pemesanan dan pembayaran digital berbasis web untuk kafe yang dapat diakses langsung melalui scan QR atau browser tanpa perlu mengunduh aplikasi tambahan. Mendukung pemesanan Dine-In (dengan pemilihan nomor meja) maupun Take-Away, pengelolaan keranjang belanja interaktif, serta integrasi pembayaran digital instan.",
+      features: [
+        "Akses instan lewat scan QR atau browser tanpa perlu unduh aplikasi",
+        "Pilihan layanan Dine-In (input nomor meja) dan Take-Away",
+        "Katalog menu terstruktur (Coffee, Non-Coffee, Snacks, Meals) & keranjang belanja",
+        "Pembayaran online instan mendukung QRIS, GoPay, ShopeePay, dan DANA",
       ],
+      tags: ["Web Ordering", "Dine-In & Take-Away", "QRIS & E-Wallet", "UI/UX"],
     },
     {
       shortTitle: "EDUHADIR · UI/UX",
       title: "EduHadir — IN4MATICS CREATIVITY: UI/UX Design Competition",
       category: "UI/UX Design · Kompetisi Nasional",
       year: "2023",
-      image: "assets/projects/poster-lomba-uiux.jpg",
+      image: "assets/project/poster-lomba-uiux.jpg",
+      shortDesc:
+        "Desain UI/UX aplikasi absensi QR Code bertema Pendidikan & Teknologi pada kompetisi nasional HIMFO FTI Universitas YARSI.",
       description:
-        "Karya desain antarmuka dan pengalaman pengguna (UI/UX) bertema Pendidikan & Teknologi (Sistem Absensi QR Code) pada kompetisi tingkat nasional yang diselenggarakan oleh Himpunan Mahasiswa Teknik Informatika (HIMFO), Fakultas Teknologi Informasi, Universitas YARSI. Dirancang dengan alur onboarding, dashboard kehadiran mingguan, dan pemindai QR absensi real-time.",
-      tags: ["UI/UX Design", "Design System", "Prototyping", "Mobile App"],
+        "Karya desain antarmuka dan pengalaman pengguna (UI/UX) pada ajang kompetisi tingkat nasional IN4MATICS CREATIVITY: UI/UX Design Competition yang diselenggarakan oleh Himpunan Mahasiswa Teknik Informatika (HIMFO), Fakultas Teknologi Informasi, Universitas YARSI. Mengusung tema Pendidikan & Teknologi lewat solusi sistem absensi berbasis QR Code yang cepat, praktis, dan ramah pengguna.",
+      features: [
+        "Kompetisi desain UI/UX tingkat nasional oleh HIMFO FTI Universitas YARSI",
+        "Alur pengalaman pengguna lengkap: Onboarding, Dashboard Jadwal, & QR Scanner",
+        "Pemindaian QR Code real-time untuk mencatat kehadiran siswa dalam hitungan detik",
+        "Design system konsisten dengan tipografi modern serta dukungan mode terang & gelap",
+      ],
+      tags: ["UI/UX Design", "Design System", "Mobile Prototype", "Kompetisi"],
     },
   ],
 
   // 6. PENDIDIKAN
   education: [
     {
-      year: "2026",
+      year: "2022 – 2026",
       institution: "Universitas Bina Sarana Informatika (UBSI)",
       major: "S1 Sistem Informasi",
     },
