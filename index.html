@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portofolio — Muh. Nanang Wiraalifuddin</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-family='system-ui, -apple-system, sans-serif' font-size='44' font-weight='800' fill='white' text-anchor='middle'%3EMNW%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -41,7 +46,7 @@
       .animate-marquee {
         display: flex;
         width: max-content;
-        animation: marquee 28s linear infinite;
+        animation: marquee 32s linear infinite;
       }
       .animate-marquee:hover {
         animation-play-state: paused;
@@ -75,26 +80,26 @@
       class="sticky top-0 z-40 backdrop-blur-xl bg-slate-50/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80"
     >
       <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2"
       >
-        <a href="#beranda" class="flex items-center gap-3 group">
+        <a href="#beranda" class="flex items-center gap-3 group min-w-0">
           <span
             id="nav-initials"
-            class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950 dark:from-indigo-500 dark:to-blue-600 text-white font-bold text-xs tracking-wider flex items-center justify-center shadow-sm group-hover:scale-105 transition"
+            class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-[11px] tracking-wider flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition"
           ></span>
-          <div>
+          <div class="min-w-0">
             <p
               id="nav-name"
-              class="font-bold text-sm leading-tight text-slate-900 dark:text-white"
+              class="font-bold text-sm leading-tight text-slate-900 dark:text-white truncate"
             ></p>
             <p
               id="nav-location"
-              class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1"
+              class="text-xs text-slate-500 dark:text-slate-400 truncate"
             ></p>
           </div>
         </a>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 shrink-0">
           <button
             onclick="openCvModal()"
             class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-indigo-700 transition"
@@ -164,14 +169,13 @@
               <span id="hero-badge"></span>
             </div>
             <h1
-              class="text-3xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white"
+              class="text-[27px] sm:text-4xl md:text-[42px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white"
             >
               Halo, saya
               <span
                 id="hero-name"
                 class="bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-indigo-400 dark:to-sky-400 bg-clip-text text-transparent"
-              ></span
-              >.
+              ></span>
             </h1>
             <p
               id="hero-roles"
@@ -182,7 +186,7 @@
 
         <p
           id="hero-summary"
-          class="text-slate-600 dark:text-slate-300 text-base max-w-3xl leading-relaxed"
+          class="text-slate-600 dark:text-slate-300 text-base leading-relaxed text-justify"
         ></p>
 
         <!-- Action Buttons -->
@@ -234,16 +238,9 @@
             href="#kontak"
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
           >
-            <span>Hubungi Saya</span>
+            <span>Kirim Pesan ↓</span>
           </a>
           <div class="flex items-center gap-1 sm:ml-2">
-            <a
-              id="hero-email-btn"
-              href="#"
-              class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
-            >
-              Email ↗
-            </a>
             <a
               id="hero-github-btn"
               href="#"
@@ -282,7 +279,7 @@
         </div>
         <p
           id="about-desc"
-          class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
+          class="text-slate-600 dark:text-slate-300 leading-relaxed text-justify"
         ></p>
         <div
           id="about-pillars"
@@ -292,20 +289,28 @@
 
       <!-- 3. KEAHLIAN -->
       <section id="keahlian" class="space-y-6 scroll-mt-24">
-        <div class="flex items-center gap-3">
-          <span
-            class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
-          ></span>
-          <div>
-            <p
-              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
-            >
-              Kompetensi Teknis
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
-              Keahlian
-            </h2>
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+        >
+          <div class="flex items-center gap-3">
+            <span
+              class="w-1.5 h-7 rounded-full bg-indigo-600 dark:bg-indigo-400"
+            ></span>
+            <div>
+              <p
+                class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+              >
+                Kompetensi Teknis
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Keahlian
+              </h2>
+            </div>
           </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Klik kartu atau <strong>Lihat detail</strong> untuk rincian
+            kompetensi.
+          </p>
         </div>
 
         <!-- Infinite Logo Marquee -->
@@ -315,10 +320,10 @@
           <div id="skills-marquee" class="animate-marquee gap-3 px-2"></div>
         </div>
 
-        <!-- Skill Categories Grid -->
+        <!-- Skill Categories Grid (Ringkas: Judul + Tombol Detail) -->
         <div
           id="skills-grid"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         ></div>
 
         <!-- Expand / Collapse Button -->
@@ -458,42 +463,140 @@
         ></div>
       </section>
 
-      <!-- 8. KONTAK -->
+      <!-- 8. KONTAK + FORM PESAN LANGSUNG -->
       <section
         id="kontak"
-        class="p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-white to-indigo-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/30 space-y-6 scroll-mt-24 shadow-sm"
+        class="p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-white to-indigo-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/30 scroll-mt-24 shadow-sm"
       >
         <div
-          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
         >
-          <div>
-            <p
-              class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
-            >
-              Mari Terhubung
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">
-              Siap berdiskusi tentang peluang berikutnya?
-            </h2>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-xl">
-              Saya terbuka untuk kesempatan kerja, kolaborasi tim, maupun proyek
-              pengembangan sistem informasi yang sesuai dengan keahlian saya.
-            </p>
-          </div>
-          <a
-            id="contact-cta-email"
-            href="#"
-            class="self-start sm:self-center inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold transition whitespace-nowrap shadow-sm"
-          >
-            <span>Kirim Email</span>
-            <span>↗</span>
-          </a>
-        </div>
+          <!-- Kolom Kiri: Info & Kontak Cepat -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p
+                class="text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400"
+              >
+                Mari Terhubung
+              </p>
+              <h2
+                class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight text-slate-900 dark:text-white"
+              >
+                Siap berdiskusi tentang peluang berikutnya?
+              </h2>
+              <p
+                class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed"
+              >
+                Kirim pesan langsung melalui formulir di samping tanpa perlu
+                membuka aplikasi email, atau hubungi saya melalui kanal berikut.
+              </p>
+            </div>
 
-        <div
-          id="contact-cards"
-          class="grid grid-cols-1 sm:grid-cols-3 gap-4"
-        ></div>
+            <div id="contact-cards" class="space-y-3"></div>
+          </div>
+
+          <!-- Kolom Kanan: Formulir Pesan Langsung -->
+          <div class="lg:col-span-7">
+            <form
+              id="contact-form"
+              onsubmit="handleContactSubmit(event)"
+              class="p-5 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 shadow-sm space-y-4"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label
+                    for="sender-name"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                    >Nama Lengkap <span class="text-rose-500">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="sender-name"
+                    name="name"
+                    required
+                    placeholder="Masukkan nama Anda"
+                    class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label
+                    for="sender-email"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                    >Email Anda <span class="text-rose-500">*</span></label
+                  >
+                  <input
+                    type="email"
+                    id="sender-email"
+                    name="email"
+                    required
+                    placeholder="nama@perusahaan.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="sender-subject"
+                  class="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  >Subjek / Keperluan
+                  <span class="text-rose-500">*</span></label
+                >
+                <input
+                  type="text"
+                  id="sender-subject"
+                  name="subject"
+                  required
+                  placeholder="Contoh: Tawaran Kerja / Kolaborasi Proyek"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="sender-message"
+                  class="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                  >Pesan <span class="text-rose-500">*</span></label
+                >
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tuliskan detail pesan atau informasi yang ingin didiskusikan..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Notifikasi Status Pengiriman -->
+              <div
+                id="form-status"
+                class="hidden p-3.5 rounded-xl text-xs font-medium leading-relaxed"
+              ></div>
+
+              <button
+                type="submit"
+                id="contact-submit-btn"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white text-sm font-semibold transition shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <span id="submit-btn-text">Kirim Pesan Sekarang</span>
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                  />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
       </section>
 
       <!-- FOOTER -->
@@ -503,7 +606,7 @@
         <div class="flex items-center gap-3">
           <span
             id="footer-initials"
-            class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-indigo-500 text-white font-bold text-[11px] flex items-center justify-center"
+            class="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-[10px] flex items-center justify-center"
           ></span>
           <p id="footer-copy"></p>
         </div>
@@ -564,7 +667,7 @@
       >
     </nav>
 
-    <!-- MODAL PRATINJAU DOKUMEN / CV / DETAIL PROYEK -->
+    <!-- MODAL PRATINJAU DOKUMEN / CV / DETAIL KEAHLIAN / DETAIL PROYEK -->
     <div
       id="preview-modal"
       onclick="handleModalBackdrop(event)"
@@ -574,7 +677,7 @@
         class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
       >
         <div
-          class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3"
+          class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3"
         >
           <div class="min-w-0">
             <p
@@ -593,12 +696,12 @@
               id="modal-download"
               href="#"
               download
-              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+              class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
               >Unduh</a
             >
             <button
               onclick="closeModal()"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               Tutup ✕
             </button>
@@ -617,6 +720,7 @@
       const D = PORTFOLIO_DATA;
       let activeDocTab = "Semua";
       let showAllSkills = false;
+      let currentPreviewToken = 0;
       const pdfThumbCache = {};
 
       // SVG Icon Helper
@@ -627,6 +731,175 @@
         sun: `<svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`,
         moon: `<svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`,
       };
+
+      // Pustaka Ikon Vektor Khusus Bidang IT (Marquee & Kartu Keahlian)
+      const SKILL_SVGS = {
+        globe: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>`,
+        code: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>`,
+        js: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`,
+        php: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path stroke-linecap="round" d="M7 10v4m0-4h2a1.5 1.5 0 010 3H7m8-3v4m0-4h2a1.5 1.5 0 010 3h-2"/></svg>`,
+        palette: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 005-5c0-4.42-4.03-8-9-8z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor"/></svg>`,
+        database: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path stroke-linecap="round" d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path stroke-linecap="round" d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+        diagram: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="5" rx="1"/><rect x="15" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path stroke-linecap="round" d="M6 8v3h12V8M12 11v5"/></svg>`,
+        api: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
+        git: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path stroke-linecap="round" d="M6 8.5v7M18 8.5c0 4-4 4-12 4"/></svg>`,
+        erp: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>`,
+        shield: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>`,
+        network: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path stroke-linecap="round" d="M6 6h.01M6 18h.01M12 9v6"/></svg>`,
+        chart: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 17V9M13 17V5M8 17v-3"/></svg>`,
+        bolt: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+        figma: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>`,
+        spreadsheet: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M3 9h18M3 15h18M9 3v18"/></svg>`,
+        cpu: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path stroke-linecap="round" d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
+      };
+
+      const ACCENT_STYLES = {
+        indigo: {
+          iconWrap:
+            "bg-indigo-50 text-indigo-600 ring-indigo-500/20 dark:bg-indigo-950/90 dark:text-indigo-400 dark:ring-indigo-400/20",
+          dot: "bg-indigo-500",
+          text: "text-indigo-600 dark:text-indigo-400",
+          borderHover: "hover:border-indigo-300 dark:hover:border-indigo-700",
+        },
+        blue: {
+          iconWrap:
+            "bg-blue-50 text-blue-600 ring-blue-500/20 dark:bg-blue-950/90 dark:text-blue-400 dark:ring-blue-400/20",
+          dot: "bg-blue-500",
+          text: "text-blue-600 dark:text-blue-400",
+          borderHover: "hover:border-blue-300 dark:hover:border-blue-700",
+        },
+        cyan: {
+          iconWrap:
+            "bg-cyan-50 text-cyan-600 ring-cyan-500/20 dark:bg-cyan-950/90 dark:text-cyan-400 dark:ring-cyan-400/20",
+          dot: "bg-cyan-500",
+          text: "text-cyan-600 dark:text-cyan-400",
+          borderHover: "hover:border-cyan-300 dark:hover:border-cyan-700",
+        },
+        amber: {
+          iconWrap:
+            "bg-amber-50 text-amber-600 ring-amber-500/20 dark:bg-amber-950/90 dark:text-amber-400 dark:ring-amber-400/20",
+          dot: "bg-amber-500",
+          text: "text-amber-600 dark:text-amber-400",
+          borderHover: "hover:border-amber-300 dark:hover:border-amber-700",
+        },
+        purple: {
+          iconWrap:
+            "bg-purple-50 text-purple-600 ring-purple-500/20 dark:bg-purple-950/90 dark:text-purple-400 dark:ring-purple-400/20",
+          dot: "bg-purple-500",
+          text: "text-purple-600 dark:text-purple-400",
+          borderHover: "hover:border-purple-300 dark:hover:border-purple-700",
+        },
+        rose: {
+          iconWrap:
+            "bg-rose-50 text-rose-600 ring-rose-500/20 dark:bg-rose-950/90 dark:text-rose-400 dark:ring-rose-400/20",
+          dot: "bg-rose-500",
+          text: "text-rose-600 dark:text-rose-400",
+          borderHover: "hover:border-rose-300 dark:hover:border-rose-700",
+        },
+      };
+
+      // Helper Path & Fallback Gambar/PDF Proyek
+      function safeAssetUrl(url) {
+        if (!url) return "";
+        try {
+          return encodeURI(decodeURI(url.trim()));
+        } catch (e) {
+          return encodeURI(url.trim());
+        }
+      }
+
+      function getCandidateUrls(url) {
+        if (!url) return [];
+        const clean = url.trim();
+        const match = clean.match(/^(.*?)(\.[a-zA-Z0-9]+)$/);
+        if (!match) return [safeAssetUrl(clean)];
+
+        const base = match[1];
+        const origExt = match[2];
+        const exts = [
+          origExt,
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".JPG",
+          ".JPEG",
+          ".PNG",
+        ];
+        const bases = [base];
+        if (base.startsWith("assets/project/")) {
+          bases.push(base.replace("assets/project/", "assets/projects/"));
+        }
+
+        const list = [];
+        bases.forEach((b) => {
+          exts.forEach((ext) => {
+            const candidate = safeAssetUrl(b + ext);
+            if (!list.includes(candidate)) list.push(candidate);
+          });
+        });
+        return list;
+      }
+
+      function handleImgFallback(imgEl, originalUrl, mode) {
+        const candidates = getCandidateUrls(originalUrl);
+        const nextIdx = parseInt(imgEl.dataset.tryIdx || "0", 10) + 1;
+
+        if (nextIdx < candidates.length) {
+          imgEl.dataset.tryIdx = String(nextIdx);
+          imgEl.src = candidates[nextIdx];
+          return;
+        }
+
+        if (mode === "card") {
+          const wrapper = imgEl.parentElement;
+          const fallback = wrapper
+            ? wrapper.querySelector(".proj-fallback")
+            : null;
+          const badge = wrapper ? wrapper.querySelector(".proj-badge") : null;
+          if (fallback) fallback.style.display = "flex";
+          if (badge) badge.style.display = "none";
+          imgEl.remove();
+        } else if (mode === "modal") {
+          const wrapper = imgEl.parentElement;
+          if (wrapper) {
+            wrapper.innerHTML = `<p class="text-xs text-slate-400 py-8 px-4 text-center">Poster belum ditemukan di folder proyek. Pastikan nama file & ekstensinya sesuai dengan <code class="text-indigo-400">data.js</code>.</p>`;
+          }
+        }
+      }
+
+      async function renderProjectPdfCanvas(
+        fileUrl,
+        canvasId,
+        fallbackId,
+        targetWidth = 720,
+      ) {
+        const canvas = document.getElementById(canvasId);
+        const fallback = fallbackId
+          ? document.getElementById(fallbackId)
+          : null;
+        if (!canvas || !window.pdfjsLib) return;
+
+        try {
+          const pdf = await pdfjsLib.getDocument(safeAssetUrl(fileUrl)).promise;
+          const page = await pdf.getPage(1);
+          const unscaled = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({
+            scale: targetWidth / unscaled.width,
+          });
+
+          const ctx = canvas.getContext("2d");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: ctx, viewport }).promise;
+
+          canvas.classList.remove("hidden");
+          if (fallback) fallback.style.display = "none";
+        } catch (err) {
+          canvas.classList.add("hidden");
+          if (fallback) fallback.style.display = "flex";
+        }
+      }
 
       // 1. Render Header & Hero
       document.title = `${D.profile.name} — Portofolio`;
@@ -640,15 +913,22 @@
 
       document.getElementById("hero-photo").src = D.profile.photo;
       document.getElementById("hero-badge").textContent = D.profile.badge;
-      document.getElementById("hero-name").textContent = D.profile.name;
+
+      // Menyatukan "Muh. Nanang" agar tidak terpisah baris di mode mobile
+      const heroNameEl = document.getElementById("hero-name");
+      const nameParts = D.profile.name.trim().split(/\s+/);
+      if (nameParts.length >= 3) {
+        const firstTwo = nameParts.slice(0, 2).join(" ");
+        const remaining = nameParts.slice(2).join(" ");
+        heroNameEl.innerHTML = `<span class="whitespace-nowrap">${firstTwo}</span> <span class="whitespace-nowrap">${remaining}.</span>`;
+      } else {
+        heroNameEl.textContent = `${D.profile.name}.`;
+      }
+
       document.getElementById("hero-roles").textContent =
         D.profile.roles.join("  •  ");
       document.getElementById("hero-summary").textContent = D.profile.summary;
-      document.getElementById("hero-email-btn").href =
-        `mailto:${D.profile.email}`;
       document.getElementById("hero-github-btn").href = D.profile.github;
-      document.getElementById("contact-cta-email").href =
-        `mailto:${D.profile.email}`;
 
       document.getElementById("hero-highlights").innerHTML =
         D.profile.highlights
@@ -681,37 +961,55 @@
         )
         .join("");
 
-      // 3. Render Keahlian
+      // 3. Render Keahlian (Marquee Berikon SVG + Kartu Ringkas Klik Detail)
       const marqueeList = [...D.marqueeSkills, ...D.marqueeSkills];
       document.getElementById("skills-marquee").innerHTML = marqueeList
-        .map(
-          (skill) => `
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 whitespace-nowrap">
-        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold text-white" style="background:${skill.color || "#4f46e5"}">${skill.code}</span>
+        .map((skill) => {
+          const iconHtml =
+            skill.icon && SKILL_SVGS[skill.icon]
+              ? SKILL_SVGS[skill.icon]
+              : `<span class="text-[10px] font-mono font-bold">${skill.code || "IT"}</span>`;
+          return `
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-indigo-700 transition whitespace-nowrap shadow-2xs">
+        <span class="w-6 h-6 rounded-lg text-white flex items-center justify-center shrink-0 shadow-xs" style="background:${skill.color || "#4f46e5"}">
+          ${iconHtml}
+        </span>
         <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${skill.name}</span>
       </div>
-    `,
-        )
+    `;
+        })
         .join("");
 
       function renderSkills() {
-        const initialCount = 3;
+        const initialCount = 6;
         const visibleCategories = showAllSkills
           ? D.skillCategories
           : D.skillCategories.slice(0, initialCount);
         const hiddenCount = D.skillCategories.length - initialCount;
 
         document.getElementById("skills-grid").innerHTML = visibleCategories
-          .map(
-            (cat) => `
-        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-3 hover:border-slate-300 dark:hover:border-slate-700 transition">
-          <h3 class="font-bold text-sm text-slate-900 dark:text-white">${cat.title}</h3>
-          <div class="flex flex-wrap gap-2">
-            ${cat.items.map((item) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">${item}</span>`).join("")}
+          .map((cat) => {
+            const realIdx = D.skillCategories.indexOf(cat);
+            const accent = ACCENT_STYLES[cat.accent] || ACCENT_STYLES.indigo;
+            const catIcon = SKILL_SVGS[cat.icon] || SKILL_SVGS.globe;
+            return `
+        <div onclick="openSkillModal(${realIdx})" class="cursor-pointer group p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 flex flex-col justify-between gap-4 ${accent.borderHover} hover:-translate-y-0.5 hover:shadow-md transition duration-300">
+          <div class="flex items-start gap-3.5">
+            <span class="w-11 h-11 rounded-xl ring-1 flex items-center justify-center shrink-0 ${accent.iconWrap} group-hover:scale-105 transition-transform">
+              ${catIcon}
+            </span>
+            <div class="min-w-0">
+              <h3 class="font-bold text-sm sm:text-[15px] leading-snug text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${cat.title}</h3>
+              <p class="text-[11px] font-mono text-slate-400 mt-1">${cat.items.length} kompetensi</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs font-semibold ${accent.text}">
+            <span>Lihat detail</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </div>
-      `,
-          )
+      `;
+          })
           .join("");
 
         const toggleWrap = document.getElementById("skills-toggle-wrap");
@@ -745,7 +1043,7 @@
         </div>
         <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${exp.role}</h3>
         <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${exp.organization}</p>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${exp.description}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-justify">${exp.description}</p>
         <div class="flex flex-wrap gap-1.5 pt-1">
           ${exp.tags.map((t) => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${t}</span>`).join("")}
         </div>
@@ -754,56 +1052,77 @@
         )
         .join("");
 
-      // 5. Render Proyek (Kartu Ringkas 2 Baris + Modal Detail Lengkap)
+      // 5. Render Proyek
       document.getElementById("projects-grid").innerHTML = D.projects
-        .map(
-          (pr, idx) => `
-      <article onclick="openProjectModal(${idx})" class="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition duration-300">
-        <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden flex items-center justify-center">
-          ${
-            pr.image
-              ? `
-            <img src="${encodeURI(pr.image)}" alt="${pr.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-semibold backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">Detail & Poster ↗</span>
-          `
-              : ""
+        .map((pr, idx) => {
+          const hasMedia = pr.image && pr.image.trim() !== "";
+          const isPdf = hasMedia && pr.image.toLowerCase().endsWith(".pdf");
+          const safeUrl = safeAssetUrl(pr.image);
+
+          let mediaHtml = "";
+          if (hasMedia && isPdf) {
+            mediaHtml = `
+              <canvas id="proj-pdf-card-${idx}" class="hidden w-full h-full object-cover"></canvas>
+              <span class="proj-badge absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-semibold backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">Detail & Poster ↗</span>
+            `;
+          } else if (hasMedia) {
+            mediaHtml = `
+              <img src="${safeUrl}" alt="${pr.title}" data-try-idx="0" onerror="handleImgFallback(this, '${pr.image.replace(/'/g, "\\'")}', 'card')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="proj-badge absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 text-white text-[10px] font-semibold backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">Detail & Poster ↗</span>
+            `;
           }
-          <div style="display:${pr.image ? "none" : "flex"}" class="w-full h-full flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-slate-900 to-indigo-950">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-indigo-300 mb-1">${pr.category}</span>
-            <p class="font-extrabold text-lg tracking-tight">${pr.shortTitle || pr.title}</p>
-          </div>
-        </div>
 
-        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-              <span>${pr.category}</span>
-              <span class="font-mono text-slate-400">${pr.year}</span>
-            </div>
-            <h3 class="font-bold text-base leading-snug text-slate-900 dark:text-white line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${pr.title}</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">${pr.shortDesc || pr.description}</p>
-          </div>
+          return `
+            <article onclick="openProjectModal(${idx})" class="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition duration-300">
+              <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden flex items-center justify-center">
+                ${mediaHtml}
+                <div id="proj-fallback-${idx}" style="display:${hasMedia && !isPdf ? "none" : "flex"}" class="proj-fallback w-full h-full flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-slate-900 to-indigo-950">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-indigo-300 mb-1">${pr.category}</span>
+                  <p class="font-extrabold text-lg tracking-tight">${pr.shortTitle || pr.title}</p>
+                </div>
+              </div>
 
-          <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-            <div class="flex flex-wrap gap-1.5">
-              ${pr.tags
-                .slice(0, 3)
-                .map(
-                  (t) =>
-                    `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`,
-                )
-                .join("")}
-            </div>
-            <div class="flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-              <span>Baca selengkapnya</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </div>
-        </div>
-      </article>
-    `,
-        )
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                    <span>${pr.category}</span>
+                    <span class="font-mono text-slate-400">${pr.year}</span>
+                  </div>
+                  <h3 class="font-bold text-base leading-snug text-slate-900 dark:text-white line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${pr.title}</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">${pr.shortDesc || pr.description}</p>
+                </div>
+
+                <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${pr.tags
+                      .slice(0, 3)
+                      .map(
+                        (t) =>
+                          `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`,
+                      )
+                      .join("")}
+                  </div>
+                  <div class="flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                    <span>Baca selengkapnya</span>
+                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
         .join("");
+
+      D.projects.forEach((pr, idx) => {
+        if (pr.image && pr.image.toLowerCase().endsWith(".pdf")) {
+          renderProjectPdfCanvas(
+            pr.image,
+            `proj-pdf-card-${idx}`,
+            `proj-fallback-${idx}`,
+            720,
+          );
+        }
+      });
 
       // 6. Render Pendidikan
       document.getElementById("education-list").innerHTML = D.education
@@ -829,7 +1148,7 @@
         const fallbackEl = document.getElementById(`pdf-fallback-${index}`);
         if (!imgEl || !window.pdfjsLib) return;
 
-        const safeUrl = encodeURI(doc.file);
+        const safeUrl = safeAssetUrl(doc.file);
 
         if (pdfThumbCache[safeUrl]) {
           imgEl.src = pdfThumbCache[safeUrl];
@@ -898,7 +1217,7 @@
             const docCats = getDocCategories(doc);
             const hasFile = doc.file && doc.file.trim() !== "";
             const isPdf = hasFile && doc.file.toLowerCase().endsWith(".pdf");
-            const safeUrl = hasFile ? encodeURI(doc.file) : "";
+            const safeUrl = hasFile ? safeAssetUrl(doc.file) : "";
 
             let previewBox = "";
             if (!hasFile) {
@@ -963,48 +1282,250 @@
       }
       renderDocuments();
 
-      // 8. Render Kontak
+      // 8. Render Kontak + Form Pengiriman Langsung
       document.getElementById("contact-cards").innerHTML = `
-      <a href="mailto:${D.profile.email}" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-400 transition">
-        <p class="text-xs text-slate-400">Email</p>
-        <p class="text-sm font-bold mt-1 break-all text-slate-900 dark:text-white">${D.profile.email} ↗</p>
-      </a>
-      <a href="https://wa.me/${D.profile.phone.replace(/[^0-9]/g, "")}" target="_blank" rel="noopener" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-400 transition">
-        <p class="text-xs text-slate-400">Telepon / WhatsApp</p>
-        <p class="text-sm font-bold mt-1 text-slate-900 dark:text-white">${D.profile.phone} ↗</p>
+      <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[11px] font-medium text-slate-400">Email</p>
+          <p class="text-sm font-bold mt-0.5 break-all text-slate-900 dark:text-white">${D.profile.email}</p>
+        </div>
+        <button onclick="copyEmail(this)" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-600 hover:text-white transition">
+          Salin
+        </button>
+      </div>
+      <a href="https://wa.me/${D.profile.phone.replace(/[^0-9]/g, "")}" target="_blank" rel="noopener" class="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-400 transition">
+        <p class="text-[11px] font-medium text-slate-400">Telepon / WhatsApp</p>
+        <p class="text-sm font-bold mt-0.5 text-slate-900 dark:text-white">${D.profile.phone} ↗</p>
       </a>
       <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80">
-        <p class="text-xs text-slate-400">Lokasi</p>
-        <p class="text-sm font-bold mt-1 text-slate-900 dark:text-white">${D.profile.location}</p>
+        <p class="text-[11px] font-medium text-slate-400">Lokasi</p>
+        <p class="text-sm font-bold mt-0.5 text-slate-900 dark:text-white">${D.profile.location}</p>
       </div>
     `;
 
-      // 9. Modal Logic (Dokumen PDF + Detail Proyek Lengkap)
-      function openPreview(title, fileUrl, subtitle = "Pratinjau Dokumen") {
-        const safeUrl = encodeURI(fileUrl);
+      function copyEmail(btn) {
+        navigator.clipboard.writeText(D.profile.email);
+        const originalText = btn.textContent;
+        btn.textContent = "Tersalin!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      }
+
+      async function handleContactSubmit(e) {
+        e.preventDefault();
+        const form = e.target;
+        const btn = document.getElementById("contact-submit-btn");
+        const btnText = document.getElementById("submit-btn-text");
+        const statusBox = document.getElementById("form-status");
+
+        const name = document.getElementById("sender-name").value.trim();
+        const email = document.getElementById("sender-email").value.trim();
+        const subject = document.getElementById("sender-subject").value.trim();
+        const message = document.getElementById("sender-message").value.trim();
+
+        btn.disabled = true;
+        btnText.textContent = "Mengirim pesan...";
+        statusBox.classList.add("hidden");
+
+        try {
+          const response = await fetch(
+            `https://formsubmit.co/ajax/${encodeURIComponent(D.profile.email)}`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                Nama: name,
+                Email: email,
+                _subject: `[Portofolio] ${subject}`,
+                Pesan: message,
+                _template: "table",
+              }),
+            },
+          );
+
+          const result = await response.json();
+
+          if (
+            response.ok &&
+            (result.success === "true" || result.success === true)
+          ) {
+            statusBox.className =
+              "p-3.5 rounded-xl text-xs font-medium leading-relaxed bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20";
+            statusBox.textContent =
+              "Pesan berhasil terkirim! Terima kasih telah menghubungi saya, saya akan segera membalas ke email Anda.";
+            statusBox.classList.remove("hidden");
+            form.reset();
+          } else {
+            throw new Error(result.message || "Gagal mengirim pesan.");
+          }
+        } catch (err) {
+          statusBox.className =
+            "p-3.5 rounded-xl text-xs font-medium leading-relaxed bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20";
+          statusBox.innerHTML = `Pengiriman gagal sementara. Anda dapat menghubungi langsung lewat <a href="https://wa.me/${D.profile.phone.replace(/[^0-9]/g, "")}" target="_blank" rel="noopener" class="underline font-bold">WhatsApp</a> atau salin email <strong>${D.profile.email}</strong>.`;
+          statusBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btnText.textContent = "Kirim Pesan Sekarang";
+        }
+      }
+
+      // 9. Modal Logic (Dokumen PDF, Detail Keahlian, Detail Proyek)
+      async function openPreview(
+        title,
+        fileUrl,
+        subtitle = "Pratinjau Dokumen",
+      ) {
+        const token = ++currentPreviewToken;
+        const safeUrl = safeAssetUrl(fileUrl);
         document.getElementById("modal-subtitle").textContent = subtitle;
         document.getElementById("modal-title").textContent = title;
+
         const dlBtn = document.getElementById("modal-download");
         dlBtn.href = safeUrl;
         dlBtn.classList.remove("hidden");
 
+        const modal = document.getElementById("preview-modal");
         const body = document.getElementById("modal-body");
-        body.className =
-          "p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[65vh]";
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
 
         if (fileUrl.toLowerCase().endsWith(".pdf")) {
+          body.className =
+            "p-3 sm:p-5 overflow-auto flex-1 bg-slate-100 dark:bg-slate-950 min-h-[60vh]";
           body.innerHTML = `
             <div class="w-full flex flex-col gap-3">
-              <iframe src="${safeUrl}" class="w-full h-[68vh] rounded-xl border-0 bg-white shadow-sm"></iframe>
-              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
-                <span>Jika pratinjau tidak tampil di browser HP, buka langsung di tab baru.</span>
-                <a href="${safeUrl}" target="_blank" rel="noopener" class="font-semibold text-indigo-600 dark:text-indigo-400 underline">Buka Tab Baru ↗</a>
+              <div id="pdf-modal-pages" class="w-full flex flex-col items-center gap-3">
+                <div id="pdf-modal-loader" class="py-16 flex flex-col items-center gap-3 text-slate-500 dark:text-slate-400">
+                  <div class="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                  <p class="text-xs font-medium">Memuat dokumen PDF...</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                <span id="pdf-page-info">Pratinjau PDF</span>
+                <a href="${safeUrl}" target="_blank" rel="noopener" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Buka Tab Baru ↗</a>
               </div>
             </div>
           `;
+
+          try {
+            if (!window.pdfjsLib) throw new Error("PDF.js tidak tersedia");
+
+            const pdf = await pdfjsLib.getDocument(safeUrl).promise;
+            if (token !== currentPreviewToken) return;
+
+            const pagesContainer = document.getElementById("pdf-modal-pages");
+            const loader = document.getElementById("pdf-modal-loader");
+            const pageInfo = document.getElementById("pdf-page-info");
+            if (pageInfo)
+              pageInfo.textContent = `Total ${pdf.numPages} halaman`;
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+              const page = await pdf.getPage(pageNum);
+              if (token !== currentPreviewToken) return;
+
+              const unscaled = page.getViewport({ scale: 1 });
+              const scale = 1100 / unscaled.width;
+              const viewport = page.getViewport({ scale });
+
+              const canvas = document.createElement("canvas");
+              const ctx = canvas.getContext("2d");
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              canvas.className = "w-full h-auto rounded-xl shadow-md bg-white";
+
+              await page.render({ canvasContext: ctx, viewport }).promise;
+              if (token !== currentPreviewToken) return;
+
+              if (loader && pageNum === 1) loader.remove();
+              pagesContainer.appendChild(canvas);
+            }
+          } catch (err) {
+            if (token !== currentPreviewToken) return;
+            const pagesContainer = document.getElementById("pdf-modal-pages");
+            if (pagesContainer) {
+              pagesContainer.innerHTML = `
+                <div class="py-12 px-4 text-center space-y-3">
+                  <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Pratinjau langsung tidak tersedia di browser ini.</p>
+                  <a href="${safeUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Buka PDF di Tab Baru ↗</a>
+                </div>
+              `;
+            }
+          }
         } else {
+          body.className =
+            "p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[60vh]";
           body.innerHTML = `<img src="${safeUrl}" alt="${title}" class="max-h-[72vh] rounded-xl object-contain shadow-md" />`;
         }
+      }
+
+      function openSkillModal(index) {
+        currentPreviewToken++;
+        const cat = D.skillCategories[index];
+        if (!cat) return;
+
+        const accent = ACCENT_STYLES[cat.accent] || ACCENT_STYLES.indigo;
+        const catIcon = SKILL_SVGS[cat.icon] || SKILL_SVGS.globe;
+
+        document.getElementById("modal-subtitle").textContent =
+          "Kompetensi Teknis";
+        document.getElementById("modal-title").textContent = cat.title;
+
+        const dlBtn = document.getElementById("modal-download");
+        dlBtn.classList.add("hidden");
+
+        const body = document.getElementById("modal-body");
+        body.className =
+          "p-5 sm:p-6 overflow-auto flex-1 bg-white dark:bg-slate-900 space-y-5";
+
+        body.innerHTML = `
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800">
+            <span class="w-11 h-11 rounded-xl ring-1 flex items-center justify-center shrink-0 ${accent.iconWrap}">
+              ${catIcon}
+            </span>
+            <div>
+              <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${cat.title}</h4>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">${cat.items.length} kompetensi terverifikasi</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Daftar Kompetensi & Tools</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${cat.items
+                .map(
+                  (item) => `
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70">
+                  <span class="w-2 h-2 rounded-full ${accent.dot} shrink-0"></span>
+                  <span>${item}</span>
+                </div>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <p class="text-[11px] font-semibold text-slate-400">Bidang Keahlian Lainnya:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${D.skillCategories
+                .map((c, i) => {
+                  const isActive = i === index;
+                  return `<button onclick="openSkillModal(${i})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
+                    isActive
+                      ? "bg-indigo-600 text-white"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60"
+                  }">${c.title}</button>`;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
 
         const modal = document.getElementById("preview-modal");
         modal.classList.remove("hidden");
@@ -1013,16 +1534,20 @@
       }
 
       function openProjectModal(index) {
+        currentPreviewToken++;
         const pr = D.projects[index];
         if (!pr) return;
 
-        const safeUrl = pr.image ? encodeURI(pr.image) : "";
+        const hasMedia = pr.image && pr.image.trim() !== "";
+        const isPdf = hasMedia && pr.image.toLowerCase().endsWith(".pdf");
+        const safeUrl = safeAssetUrl(pr.image);
+
         document.getElementById("modal-subtitle").textContent =
           `${pr.category} · ${pr.year}`;
         document.getElementById("modal-title").textContent = pr.title;
 
         const dlBtn = document.getElementById("modal-download");
-        if (safeUrl) {
+        if (hasMedia) {
           dlBtn.href = safeUrl;
           dlBtn.textContent = "Unduh Poster";
           dlBtn.classList.remove("hidden");
@@ -1030,23 +1555,31 @@
           dlBtn.classList.add("hidden");
         }
 
+        let modalMediaHtml = "";
+        if (hasMedia && isPdf) {
+          modalMediaHtml = `
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 p-2 flex flex-col items-center justify-center">
+              <canvas id="proj-pdf-modal" class="hidden w-full h-auto rounded-lg bg-white"></canvas>
+              <div id="proj-pdf-modal-fallback" class="py-10 text-center text-xs text-slate-400">Memuat poster PDF...</div>
+            </div>
+          `;
+        } else if (hasMedia) {
+          modalMediaHtml = `
+            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex items-center justify-center">
+              <img src="${safeUrl}" alt="${pr.title}" data-try-idx="0" onload="document.getElementById('modal-download').href=this.src; const fl=document.getElementById('modal-full-link'); if(fl) fl.href=this.src;" onerror="handleImgFallback(this, '${pr.image.replace(/'/g, "\\'")}', 'modal')" class="w-full max-h-[52vh] object-contain" />
+            </div>
+          `;
+        }
+
         const body = document.getElementById("modal-body");
         body.className =
           "p-5 sm:p-6 overflow-auto flex-1 bg-white dark:bg-slate-900 space-y-5";
 
         body.innerHTML = `
-          ${
-            safeUrl
-              ? `
-            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex items-center justify-center">
-              <img src="${safeUrl}" alt="${pr.title}" class="w-full max-h-[46vh] object-contain" />
-            </div>
-          `
-              : ""
-          }
+          ${modalMediaHtml}
           <div class="space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Deskripsi Proyek</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${pr.description}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-justify">${pr.description}</p>
           </div>
           ${
             pr.features && pr.features.length
@@ -1074,8 +1607,8 @@
               ${pr.tags.map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">${t}</span>`).join("")}
             </div>
             ${
-              safeUrl
-                ? `<a href="${safeUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Lihat Poster Ukuran Penuh ↗</a>`
+              hasMedia
+                ? `<a id="modal-full-link" href="${safeUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Lihat Poster Ukuran Penuh ↗</a>`
                 : ""
             }
           </div>
@@ -1085,6 +1618,15 @@
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         document.body.style.overflow = "hidden";
+
+        if (hasMedia && isPdf) {
+          renderProjectPdfCanvas(
+            pr.image,
+            "proj-pdf-modal",
+            "proj-pdf-modal-fallback",
+            1100,
+          );
+        }
       }
 
       function openDocModal(index) {
@@ -1103,6 +1645,7 @@
       }
 
       function closeModal() {
+        currentPreviewToken++;
         const modal = document.getElementById("preview-modal");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
@@ -1136,26 +1679,128 @@
       }
       applyTheme(localStorage.getItem("theme") === "dark");
 
-      // 11. Active Nav Scroll-Spy
+      // 11. Active Nav Scroll-Spy + Auto-Slide Bar Bawah
       const sections = document.querySelectorAll("main section[id]");
       const navLinks = document.querySelectorAll(".nav-link");
-      window.addEventListener("scroll", () => {
+      const bottomNav = document.getElementById("bottom-nav");
+      let lastActiveNav = "";
+      let dockScrollTimer = null;
+      let dockAnimId = null;
+      let isTouchingDock = false;
+
+      if (bottomNav) {
+        bottomNav.addEventListener(
+          "touchstart",
+          () => {
+            isTouchingDock = true;
+            if (dockAnimId) cancelAnimationFrame(dockAnimId);
+          },
+          { passive: true },
+        );
+        bottomNav.addEventListener(
+          "touchend",
+          () => {
+            isTouchingDock = false;
+          },
+          { passive: true },
+        );
+      }
+
+      function smoothSlideDock(el, targetLeft, duration = 260) {
+        if (dockAnimId) cancelAnimationFrame(dockAnimId);
+        const startLeft = el.scrollLeft;
+        const distance = targetLeft - startLeft;
+        if (Math.abs(distance) < 1) return;
+
+        const startTime = performance.now();
+        function animate(now) {
+          if (isTouchingDock) {
+            dockAnimId = null;
+            return;
+          }
+          const progress = Math.min((now - startTime) / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          el.scrollLeft = startLeft + distance * easeOut;
+          if (progress < 1) {
+            dockAnimId = requestAnimationFrame(animate);
+          } else {
+            dockAnimId = null;
+          }
+        }
+        dockAnimId = requestAnimationFrame(animate);
+      }
+
+      function centerActiveNavItem(activeLink) {
+        if (!bottomNav || !activeLink || isTouchingDock) return;
+        const navRect = bottomNav.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+
+        const offsetFromCenter =
+          linkRect.left - navRect.left - navRect.width / 2 + linkRect.width / 2;
+
+        const maxScroll = bottomNav.scrollWidth - bottomNav.clientWidth;
+        const targetLeft = Math.max(
+          0,
+          Math.min(maxScroll, bottomNav.scrollLeft + offsetFromCenter),
+        );
+
+        smoothSlideDock(bottomNav, targetLeft, 260);
+      }
+
+      function updateActiveNav() {
         let current = "beranda";
+        const triggerPoint =
+          window.scrollY + Math.min(240, window.innerHeight * 0.3);
+
         sections.forEach((sec) => {
-          if (window.scrollY >= sec.offsetTop - 180) {
-            current = sec.getAttribute("id");
+          if (triggerPoint >= sec.offsetTop) {
+            const id = sec.getAttribute("id");
+            if (id !== "pendidikan") {
+              current = id;
+            }
           }
         });
+
+        if (
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 40
+        ) {
+          current = "kontak";
+        }
+
+        let activeLinkEl = null;
+
         navLinks.forEach((link) => {
           const isCurrent = link.dataset.nav === current;
-          if (link.dataset.nav === "kontak") return;
-          link.classList.toggle("bg-indigo-50", isCurrent);
-          link.classList.toggle("dark:bg-indigo-950/80", isCurrent);
-          link.classList.toggle("text-indigo-600", isCurrent);
-          link.classList.toggle("dark:text-indigo-400", isCurrent);
-          link.classList.toggle("font-bold", isCurrent);
+          if (isCurrent) activeLinkEl = link;
+
+          if (link.dataset.nav === "kontak") {
+            link.classList.toggle("ring-2", isCurrent);
+            link.classList.toggle("ring-indigo-400", isCurrent);
+            link.classList.toggle("dark:ring-indigo-300", isCurrent);
+          } else {
+            link.classList.toggle("bg-indigo-600/15", isCurrent);
+            link.classList.toggle("dark:bg-indigo-500/25", isCurrent);
+            link.classList.toggle("text-indigo-600", isCurrent);
+            link.classList.toggle("dark:text-indigo-300", isCurrent);
+            link.classList.toggle("font-bold", isCurrent);
+            link.classList.toggle("ring-1", isCurrent);
+            link.classList.toggle("ring-indigo-500/40", isCurrent);
+          }
         });
-      });
+
+        if (current !== lastActiveNav && activeLinkEl) {
+          lastActiveNav = current;
+          clearTimeout(dockScrollTimer);
+          dockScrollTimer = setTimeout(() => {
+            centerActiveNavItem(activeLinkEl);
+          }, 40);
+        }
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      window.addEventListener("resize", updateActiveNav, { passive: true });
+      window.addEventListener("load", updateActiveNav);
     </script>
   </body>
 </html>
